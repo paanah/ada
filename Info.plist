@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>az.panah.Ada</string>
+<key>CFBundleExecutable</key><string>Ada</string>
+<key>CFBundleName</key><string>Ada</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.8.5</string>
+<key>CFBundleVersion</key><string>16</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSUIElement</key><true/>
+<key>NSAudioCaptureUsageDescription</key><string>Ada measures audio levels for the waveform. Audio is not saved.</string>
+<key>NSAppleEventsUsageDescription</key><string>Ada displays the current track and controls playback.</string>
+<key>NSPasteboardUsageDescription</key><string>Ada saves copied text and images in encrypted local history.</string>
+</dict></plist>

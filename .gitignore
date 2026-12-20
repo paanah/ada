@@ -1,0 +1,9 @@
+.build/
+Ada.app/
+.DS_Store
+
+# Local test media and machine-specific notes
+/Ada Test.wav
+/PLAN.md
+__pycache__/
+*.pyc
