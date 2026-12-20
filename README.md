@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Assets/Ada.png" width="144" height="144" alt="Ada app icon">
+</p>
+
 <h1 align="center">Ada</h1>
 
 <p align="center">

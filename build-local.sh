@@ -28,7 +28,7 @@ fi
 mkdir -p .build
 work="$(mktemp -d "$PWD/.build/local.XXXXXXXX")"
 trap 'rm -rf "$work"' EXIT
-for part in Sources Tests Hooks Vendor Info.plist build.sh; do
+for part in Sources Tests Hooks Vendor Assets Info.plist build.sh; do
     ditto "$part" "$work/$part"
 done
 (

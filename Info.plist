@@ -3,6 +3,7 @@
 <key>CFBundleIdentifier</key><string>az.panah.Ada</string>
 <key>CFBundleExecutable</key><string>Ada</string>
 <key>CFBundleName</key><string>Ada</string>
+<key>CFBundleIconFile</key><string>Ada.icns</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.8.5</string>
 <key>CFBundleVersion</key><string>16</string>
