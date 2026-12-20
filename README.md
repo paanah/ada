@@ -6,8 +6,6 @@ https://github.com/user-attachments/assets/2a5a663f-dc50-468c-9429-6dce2059d3f2
 
 [Download the full-quality MP4](docs/ada-demo.mp4?raw=1) · [Build from source](#build-from-source) · [Permissions and privacy](#permissions-and-privacy)
 
-The demo uses sample content, an original soundtrack, and edited cursor movements and zooms.
-
 ## Build from source
 
 Ada 0.8.5 targets **Apple silicon Macs running macOS 14 or later**. Install a Swift 6 toolchain, the macOS SDK, and CMake. Then run the following commands in Terminal.
