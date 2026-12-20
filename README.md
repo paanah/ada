@@ -4,11 +4,48 @@ Ada is a native macOS panel that opens from the top of your display. Hover or cl
 
 https://github.com/user-attachments/assets/2a5a663f-dc50-468c-9429-6dce2059d3f2
 
-[Download the full-quality MP4](docs/ada-demo.mp4?raw=1) · [Build from source](#build-from-source) · [Permissions and privacy](#permissions-and-privacy)
+[Download the full-quality MP4](docs/ada-demo.mp4?raw=1) · [Installation](#installation) · [Permissions and privacy](#permissions-and-privacy)
 
-## Build from source
+## Installation
 
-Ada 0.8.5 targets **Apple silicon Macs running macOS 14 or later**. Install a Swift 6 toolchain, the macOS SDK, and CMake. Then run the following commands in Terminal.
+Ada 0.8.5 runs on **Apple silicon Macs with macOS 14 or later**. Choose one download from the [v0.8.5 release](https://github.com/paanah/ada/releases/tag/v0.8.5).
+
+| If you want… | Download |
+| --- | --- |
+| Playback, clipboard history, timers and system controls | [Preview DMG](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-arm64.dmg) |
+| All of the above plus interactive Codex or Claude Code approvals | [Personal build ZIP](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-personal-source.zip) |
+
+### Install the preview DMG
+
+1. Quit any running copy of Ada. Open `Ada-0.8.5-arm64.dmg`.
+2. Drag **Ada** to **Applications**, then eject the disk image.
+3. Open Ada from Applications. Look for the capsule icon in the menu bar.
+
+The DMG is ad hoc signed and has no Apple notarization ticket. If Gatekeeper blocks it, [build from source](#build-from-source). Changing the signing identity may cause macOS to ask for permissions again.
+
+### Build with interactive approvals
+
+Use **Ada-0.8.5-personal-source.zip** from the release assets. GitHub's automatic **Source code (zip)** for this tag predates the personal build script.
+
+1. Install Xcode with Swift 6 support, CMake and Python 3. Open Xcode once to finish setup. If you use Homebrew, you can install CMake with `brew install cmake`.
+2. In Xcode settings, add your Apple Account, select your team and open **Manage Certificates**. If you need a signing identity, choose **+ → Apple Development**. You can use a free Apple Account for local development.
+3. Unzip the personal build ZIP. In Terminal, open the extracted `ada` folder and run the following commands. Adjust the path if you extracted it elsewhere.
+
+   ```sh
+   cd ~/Downloads/ada
+   bash build-local.sh
+   ```
+
+4. Wait for **Personal build verified**. Copy the printed path ending in `Ada.app`. In Finder, press **Shift-Command-G**, paste the path and press Return. Quit any running copy of Ada and copy the new app to **Applications**.
+5. Open **/Applications/Ada.app**. Follow [Connect Codex or Claude Code](#connect-codex-or-claude-code) to enable approvals for the agents you use.
+
+The script builds Ada and AdaNotify with the same local certificate, runs tests and verifies both signatures. It leaves your existing app and hook settings alone. Keep the signed app private because its certificate identifies you.
+
+If the script finds multiple Apple Development identities, run `security find-identity -v -p codesigning`. Run `ADA_SIGN_IDENTITY="YOUR_CERTIFICATE_SHA1" bash build-local.sh` with the identifier for the certificate you want.
+
+### Build from source
+
+For a basic local build without interactive approvals, install the same developer tools and run these commands from a fresh directory. No Apple Development certificate is required.
 
 ```sh
 git clone https://github.com/paanah/ada.git
@@ -17,9 +54,7 @@ bash build.sh
 open Ada.app
 ```
 
-The build script compiles the bundled media adapter, Ada, and the optional approval helper. It runs the model tests and signs the app locally. Without a configured signing identity, the build uses an ad hoc signature. Changing signatures can cause macOS to request permissions again.
-
-Look for the capsule icon in the menu bar. Use its menu to open a specific view, turn off **Open on hover**, or quit Ada. Press **Esc** to dismiss the panel.
+You can also run `bash build.sh` inside the extracted personal build folder. To include the signed approval helper, use `bash build-local.sh` instead.
 
 ## Using Ada
 
@@ -55,18 +90,25 @@ Enable only the features you need. You can review access under **System Settings
 - **Accessibility.** Optional features use this permission to handle volume and brightness keys, interact with Zen, or detect prompt buttons in ChatGPT and Claude. Depending on macOS, this permission may appear under **Device Control and Data Access**.
 - **Automation.** macOS may ask for permission to control Music or Spotify.
 
-## Optional developer approvals
+## Connect Codex or Claude Code
 
-Interactive approvals require Ada and AdaNotify to be signed by the same Apple Developer team. To select an identity, set `ADA_SIGN_IDENTITY` to your local Apple Development certificate's SHA-1 identifier before building. Alternatively, store the identifier in `.build/signing-identity`. Keep that file local.
+Use the [personal build](#build-with-interactive-approvals) installed in Applications. Set up your chosen agent first so its configuration directory exists. Review [the installer](Hooks/install.py) and run only the command for the agent you use. Run both commands if you use both agents.
 
-The installer expects existing `~/.codex/hooks.json` and `~/.claude/settings.json` files and Python 3. Review [the installer](Hooks/install.py) before running it. It adds hooks to both configurations and backs up changed files in `~/Library/Application Support/Ada/Hooks`.
+**Codex**
 
 ```sh
-bash build.sh
-python3 Hooks/install.py
+python3 /Applications/Ada.app/Contents/Resources/install.py --codex
 ```
 
-Open Ada, review the AdaNotify entry in Codex's `/hooks` menu, and start a fresh session. To remove the integration, remove only the AdaNotify entries from `PermissionRequest` in both configurations and `Notification` in Claude's settings.
+**Claude Code**
+
+```sh
+python3 /Applications/Ada.app/Contents/Resources/install.py --claude
+```
+
+The installer verifies the signing team and identifiers before copying the helper. It updates the selected agent's hook configuration in `~/.codex/hooks.json` or `~/.claude/settings.json` and keeps backups in `~/Library/Application Support/Ada/Hooks`. The build alone does not change either agent's settings.
+
+Keep Ada running and start a new agent session. For Codex, review and trust the AdaNotify entry in `/hooks`. To remove the integration, remove only the AdaNotify entries from `PermissionRequest` in both configurations and `Notification` in Claude's settings.
 
 - **Review** shows the working directory and tool input. Check the full request before choosing **Approve** or **Deny**. When Claude supplies a matching rule, **Session…** lets you review it before allowing it for the current session.
 - **Answer** supports eligible single-choice Claude Code questions. **Open in Codex** and **Open in Claude** take you to the source app to respond. Some prompts never emit a hook event. Optional button detection depends on the app exposing its controls to Accessibility.
