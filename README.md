@@ -2,9 +2,9 @@
 
 Ada is a native macOS panel that opens from the top of your display. Hover or click to control playback, find something you copied, start a timer, or review a developer tool's request. Move the pointer away to collapse it, or pin the panel to keep it open.
 
-[![Ada showing playback controls and recent clipboard items. Watch the demo.](docs/preview.jpg)](docs/ada-demo.mp4)
+https://github.com/user-attachments/assets/2a5a663f-dc50-468c-9429-6dce2059d3f2
 
-[Watch the 29-second demo](docs/ada-demo.mp4) · [Build from source](#build-from-source) · [Permissions and privacy](#permissions-and-privacy)
+[Download the full-quality MP4](docs/ada-demo.mp4?raw=1) · [Build from source](#build-from-source) · [Permissions and privacy](#permissions-and-privacy)
 
 The demo uses sample content, an original soundtrack, and edited cursor movements and zooms.
 
