@@ -12,10 +12,10 @@ Ada 0.8.5 runs on **Apple silicon Macs with macOS 14 or later**. Choose one down
 
 | If you want… | Download |
 | --- | --- |
-| Playback, clipboard history, timers and system controls | [Preview DMG](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-arm64.dmg) |
+| Playback, clipboard history, timers and system controls | [Standard DMG](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-arm64.dmg) |
 | All of the above plus interactive Codex or Claude Code approvals | [Personal build ZIP](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-personal-source.zip) |
 
-### Install the preview DMG
+### Install the standard DMG
 
 1. Quit any running copy of Ada. Open `Ada-0.8.5-arm64.dmg`.
 2. Drag **Ada** to **Applications**, then eject the disk image.
