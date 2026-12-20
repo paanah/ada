@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="48" viewBox="0 0 196 48" role="img" aria-label="Personal build ZIP — Codex + Claude Code">
+  <rect width="196" height="48" rx="12" fill="#6341BB"/>
+  <path d="M18 17l-7 7 7 7m12-14 7 7-7 7m-3-18-6 22" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="white" font-family="Helvetica, Arial, sans-serif">
+    <text x="47" y="21" font-size="15" font-weight="bold">Personal build ZIP</text>
+    <text x="47" y="36" font-size="12" opacity=".92">Codex + Claude Code</text>
+  </g>
+</svg>

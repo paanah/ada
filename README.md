@@ -1,10 +1,28 @@
-# Ada
+<h1 align="center">Ada</h1>
 
-Ada is a native macOS panel that opens from the top of your display. Hover or click to control playback, find something you copied, start a timer, or review a developer tool's request. Move the pointer away to collapse it, or pin the panel to keep it open.
+<p align="center">
+  A native macOS panel for playback, clipboard history, timers and developer approvals.
+</p>
+
+<p align="center">
+  <a href="https://github.com/paanah/ada/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/paanah/ada?label=release&amp;color=7357c7"></a>
+  <a href="#installation"><img alt="macOS 14 or later" src="https://img.shields.io/badge/macOS-14%2B-2463a6?logo=apple&amp;logoColor=white"></a>
+  <a href="#build-from-source"><img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-c44b22?logo=swift&amp;logoColor=white"></a>
+  <a href="https://github.com/paanah/ada/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/paanah/ada/total?color=13796b"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-168354"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-arm64.dmg"><img src="docs/download-dmg.svg" alt="Download DMG for Apple silicon" width="196" height="48"></a>
+  &nbsp;
+  <a href="https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-personal-source.zip"><img src="docs/personal-build.svg" alt="Download personal build ZIP for interactive approvals" width="196" height="48"></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> · <a href="#connect-codex-or-claude-code">Codex &amp; Claude Code</a> · <a href="#permissions-and-privacy">Privacy</a> · <a href="docs/ada-demo.mp4?raw=1">Full-quality demo</a>
+</p>
 
 https://github.com/user-attachments/assets/2a5a663f-dc50-468c-9429-6dce2059d3f2
-
-[Download the full-quality MP4](docs/ada-demo.mp4?raw=1) · [Installation](#installation) · [Permissions and privacy](#permissions-and-privacy)
 
 ## Installation
 
@@ -57,6 +75,8 @@ open Ada.app
 You can also run `bash build.sh` inside the extracted personal build folder. To include the signed approval helper, use `bash build-local.sh` instead.
 
 ## Using Ada
+
+Hover over the top of your display or click Ada to open the panel. Pin it to keep it open, or press **Esc** to dismiss it. You can turn off **Open on hover** in the menu bar.
 
 | View | What you can do |
 | --- | --- |
@@ -123,4 +143,10 @@ Ada.app/Contents/MacOS/Ada --check-ui
 Ada.app/Contents/MacOS/Ada --profile
 ```
 
-Ada uses private macOS interfaces for Now Playing and built-in display brightness. System updates can affect these features. The bundled [MediaRemote Adapter](https://github.com/ungive/mediaremote-adapter/tree/9e9dcbe4f05e322a35e818c256b3e960c3a74f28) is distributed under its [BSD 3-Clause license](Vendor/MediaRemoteAdapter/LICENSE).
+Ada uses private macOS interfaces for Now Playing and built-in display brightness. System updates can affect these features.
+
+## License
+
+Ada’s original source code is available under the [MIT License](LICENSE). Copyright © 2026 [paanah](https://github.com/paanah).
+
+The bundled [MediaRemote Adapter](https://github.com/ungive/mediaremote-adapter/tree/9e9dcbe4f05e322a35e818c256b3e960c3a74f28) retains its [BSD 3-Clause license](Vendor/MediaRemoteAdapter/LICENSE).
