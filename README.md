@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-arm64.dmg"><img src="docs/download-dmg.svg" alt="Download DMG for Apple silicon" width="196" height="48"></a>
+  <a href="https://github.com/paanah/ada/releases/download/v0.8.6/Ada-0.8.6-arm64.dmg"><img src="docs/download-dmg.svg" alt="Download DMG for Apple silicon" width="196" height="48"></a>
   &nbsp;
-  <a href="https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-personal-source.zip"><img src="docs/personal-build.svg" alt="Download personal build ZIP for interactive approvals" width="196" height="48"></a>
+  <a href="https://github.com/paanah/ada/releases/download/v0.8.6/Ada-0.8.6-personal-source.zip"><img src="docs/personal-build.svg" alt="Download personal build ZIP for interactive approvals" width="196" height="48"></a>
 </p>
 
 <p align="center">
@@ -30,16 +30,16 @@ https://github.com/user-attachments/assets/2a5a663f-dc50-468c-9429-6dce2059d3f2
 
 ## Installation
 
-Ada 0.8.5 runs on **Apple silicon Macs with macOS 14 or later**. Choose one download from the [v0.8.5 release](https://github.com/paanah/ada/releases/tag/v0.8.5).
+Ada 0.8.6 runs on **Apple silicon Macs with macOS 14 or later**. Choose one download from the [v0.8.6 release](https://github.com/paanah/ada/releases/tag/v0.8.6).
 
 | If you want… | Download |
 | --- | --- |
-| Playback, clipboard history, timers and system controls | [Standard DMG](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-arm64.dmg) |
-| All of the above plus interactive Codex or Claude Code approvals | [Personal build ZIP](https://github.com/paanah/ada/releases/download/v0.8.5/Ada-0.8.5-personal-source.zip) |
+| Playback, clipboard history, timers and system controls | [Standard DMG](https://github.com/paanah/ada/releases/download/v0.8.6/Ada-0.8.6-arm64.dmg) |
+| All of the above plus interactive Codex or Claude Code approvals | [Personal build ZIP](https://github.com/paanah/ada/releases/download/v0.8.6/Ada-0.8.6-personal-source.zip) |
 
 ### Install the standard DMG
 
-1. Quit any running copy of Ada. Open `Ada-0.8.5-arm64.dmg`.
+1. Quit any running copy of Ada. Open `Ada-0.8.6-arm64.dmg`.
 2. Drag **Ada** to **Applications**, then eject the disk image.
 3. Open Ada from Applications. Look for the capsule icon in the menu bar.
 
@@ -47,7 +47,7 @@ The DMG is ad hoc signed and has no Apple notarization ticket. If Gatekeeper blo
 
 ### Build with interactive approvals
 
-Use **Ada-0.8.5-personal-source.zip** from the release assets. GitHub's automatic **Source code (zip)** for this tag predates the personal build script.
+Use **Ada-0.8.6-personal-source.zip** from the release assets. The archive includes the app icon, the personal build script and the approval helper source.
 
 1. Install Xcode with Swift 6 support, CMake and Python 3. Open Xcode once to finish setup. If you use Homebrew, you can install CMake with `brew install cmake`.
 2. In Xcode settings, add your Apple Account, select your team and open **Manage Certificates**. If you need a signing identity, choose **+ → Apple Development**. You can use a free Apple Account for local development.
